@@ -1,0 +1,14 @@
+1. Define two center points C1 and C2, and a shared radius r.
+2. Generate the circles around C1 and C2:
+ 2a. Evenly spaces angles from 0 to 2pi
+ 2b.  x = cx + r * cos(angle), y = cy + r * sin(angle).
+3. Compute the distance d between C1 and C2 using math.hypot(dx, dy).
+4. If d is greater than or equal to 2r:
+   - Union area = 2 * pi * r^2
+5. Else
+   - Clamp d/(2r) to [-1, 1] to avoid domain errors in acos.
+   - Compute overlap area using:
+     A_overlap = 2 * r^2 * acos(d / (2r)) - (d / 2) * sqrt(4r^2 - d^2)
+   - Union area = 2 * pi * r^2 - A_overlap
+6. Plot both circles and highlight the overlapping region.
+7. Print radius, center distance, overlap area, and union area.
